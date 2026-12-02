@@ -1,0 +1,17 @@
+{
+  "name": "kio-skills",
+  "description": "Claude Code plugins for developers and freelancers who build for Brazilian small businesses.",
+  "owner": {
+    "name": "Caio Victor",
+    "url": "https://caiovictor.com.br"
+  },
+  "plugins": [
+    {
+      "name": "site-audit-br",
+      "source": "./plugins/site-audit-br",
+      "description": "Audits and fixes the digital presence of a Brazilian local business site: SEO, GEO (AI search), performance and Google Business Profile, with a prioritized backlog and before/after measurement.",
+      "category": "productivity",
+      "tags": ["seo", "geo", "local-seo", "brasil", "pagespeed"]
+    }
+  ]
+}

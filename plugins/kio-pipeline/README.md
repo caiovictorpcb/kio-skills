@@ -6,6 +6,8 @@ Um plugin do Claude Code com um fluxo de desenvolvimento com IA, do começo ao P
 
 Feito para qualquer dev que quer usar IA para construir sem perder o controle do que está sendo construído.
 
+![Da ideia ao merge, com IA: sua ideia, entrevista, PRD, plano em fases, implementação, PR e merge](assets/fluxo.png)
+
 ## O fluxo
 
 | Etapa | Comando | O que acontece |

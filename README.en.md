@@ -11,6 +11,11 @@ Claude Code plugins for any developer who wants to build with AI. Each plugin is
 | [kio-pipeline](plugins/kio-pipeline/) | AI development workflow, from idea to pull request: an interview about the idea, a PRD with a go/no-go call, a plan in vertical slices, a phased build with done criteria and safety hooks, and the PR. |
 | [site-audit-br](plugins/site-audit-br/) | Audits and fixes a local business site: SEO, GEO (AI search), performance and Google Business Profile. Writes a prioritized backlog and measures before/after. |
 
+<p>
+  <a href="plugins/kio-pipeline/"><img src="plugins/kio-pipeline/assets/fluxo-en.png" alt="kio-pipeline: from idea to merge, with AI" width="400"></a>
+  <a href="plugins/site-audit-br/"><img src="plugins/site-audit-br/assets/fluxo-en.png" alt="site-audit-br: your site on Google and AI search" width="400"></a>
+</p>
+
 ## Install
 
 In Claude Code:

@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="brand-image" content="1200x1200">
+<!-- Post de lançamento do kio-pipeline: 7 etapas, da ideia ao merge. 2 linhas de 3 + o Merge sozinho na coluna do meio.
+     Base: examples/fluxo.html e o tráfego orgânico da Layse. Rótulo abaixo do nó; setas fora dos círculos. -->
+<style>
+.t{font-size:24px;fill:var(--on-green-soft);text-anchor:middle}
+.d{font-size:30px;font-weight:600;fill:var(--on-green);text-anchor:middle}
+.h{font-family:var(--display);font-size:62px;fill:var(--on-green);text-anchor:middle}
+.no{fill:var(--green-node);stroke:var(--rule-on-dark);stroke-width:3}
+.no.destaque{stroke:var(--accent-on-dark)}
+.ico{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.fio{fill:none;stroke:var(--accent-on-dark);stroke-width:3;stroke-linecap:round}
+</style></head><body>
+<svg width="1200" height="1200" viewBox="0 0 1200 1200">
+ <defs>
+  <marker id="seta" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+   <path d="M1 1 L10 6 L1 11" fill="none" stroke="#5FBF85" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+  <!-- ícone de merge/PR (24x24, mesmo traço do sprite) -->
+  <symbol id="merge" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></symbol>
+ </defs>
+
+ <text class="h" x="600" y="105">From idea to merge, with AI</text>
+
+ <!-- linha 1 -->
+ <circle class="no" cx="215" cy="250" r="70"/>
+ <circle class="no" cx="600" cy="250" r="70"/>
+ <circle class="no" cx="985" cy="250" r="70"/>
+ <use class="ico" href="#pessoa" x="177" y="212" width="76" height="76"/>
+ <use class="ico" href="#ia" x="562" y="212" width="76" height="76"/>
+ <use class="ico" href="#documento" x="947" y="212" width="76" height="76"/>
+ <text class="d" x="215" y="362">1. Your idea</text>
+ <text class="d" x="600" y="362">2. Interview</text>
+ <text class="d" x="985" y="362">3. PRD is written</text>
+ <text class="t" x="215" y="398">in a few lines</text>
+ <text class="t" x="600" y="398">the AI asks until</text>
+ <text class="t" x="600" y="428">you are aligned</text>
+ <text class="t" x="985" y="398">ready to be</text>
+ <text class="t" x="985" y="428">built</text>
+
+ <g class="fio" marker-end="url(#seta)">
+  <path d="M303 250 L 512 250"/>
+  <path d="M688 250 L 897 250"/>
+  <path d="M985 452 C 985 500, 215 470, 215 512"/>
+ </g>
+
+ <!-- linha 2 -->
+ <circle class="no" cx="215" cy="595" r="70"/>
+ <circle class="no" cx="600" cy="595" r="70"/>
+ <circle class="no" cx="985" cy="595" r="70"/>
+ <use class="ico" href="#calendario" x="177" y="557" width="76" height="76"/>
+ <use class="ico" href="#codigo" x="562" y="557" width="76" height="76"/>
+ <use class="ico" href="#merge" x="947" y="557" width="76" height="76"/>
+ <text class="d" x="215" y="707">4. Plan</text>
+ <text class="d" x="600" y="707">5. Build</text>
+ <text class="d" x="985" y="707">6. PR</text>
+ <text class="t" x="215" y="743">small, testable</text>
+ <text class="t" x="215" y="773">phases</text>
+ <text class="t" x="600" y="743">one phase</text>
+ <text class="t" x="600" y="773">at a time</text>
+ <text class="t" x="985" y="743">ready for review</text>
+
+ <g class="fio" marker-end="url(#seta)">
+  <path d="M303 595 L 512 595"/>
+  <path d="M688 595 L 897 595"/>
+  <path d="M985 770 C 985 830, 600 800, 600 857"/>
+ </g>
+
+ <!-- linha 3: Merge sozinho, centralizado -->
+ <circle class="no destaque" cx="600" cy="940" r="70"/>
+ <use class="ico" href="#check" x="562" y="902" width="76" height="76"/>
+ <text class="d" x="600" y="1052">7. Merge</text>
+ <text class="t" x="600" y="1088">you approve and the code ships</text>
+</svg>
+</body></html>

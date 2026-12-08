@@ -11,6 +11,11 @@ Plugins para o Claude Code, para qualquer dev que quer construir com IA. Cada pl
 | [kio-pipeline](plugins/kio-pipeline/) | Fluxo de desenvolvimento com IA, do começo ao PR: entrevista sobre a ideia, PRD com go/no-go, plano em fatias verticais, build por fases com critérios de pronto e hooks de segurança, e PR. |
 | [site-audit-br](plugins/site-audit-br/) | Audita e corrige o site de um negócio local: SEO, GEO (busca por IA), desempenho e Perfil da Empresa no Google. Escreve um backlog priorizado e mede antes/depois. |
 
+<p>
+  <a href="plugins/kio-pipeline/"><img src="plugins/kio-pipeline/assets/fluxo.png" alt="kio-pipeline: da ideia ao merge, com IA" width="400"></a>
+  <a href="plugins/site-audit-br/"><img src="plugins/site-audit-br/assets/fluxo.png" alt="site-audit-br: seu site no Google e nas IAs" width="400"></a>
+</p>
+
 ## Instalação
 
 No Claude Code:

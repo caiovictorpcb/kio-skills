@@ -6,6 +6,8 @@ Um plugin do Claude Code que audita o site e a presença digital de um **negóci
 
 Feito para quem constrói o site do cliente: dev, freelancer ou pequeno estúdio.
 
+![Seu site no Google e nas IAs: o que ele confere (o site, Google, busca por IA, Perfil da Empresa) e como trabalha (medir, priorizar, corrigir com sua aprovação, medir de novo)](assets/fluxo.png)
+
 ## O que ele confere
 
 - **`audit.mjs`** (Node 18+, sem dependências, só leitura):

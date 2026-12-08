@@ -6,6 +6,8 @@ A Claude Code plugin that audits the website and digital presence of a **Brazili
 
 It is written for the developer or freelancer who builds the client's site. The instructions are in Portuguese, because the market is Brazilian.
 
+![Your site on Google and AI search: what it checks (the site, Google, AI search, Business Profile) and how it works (measure, prioritize, fix after your approval, measure again)](assets/fluxo-en.png)
+
 ## What it checks
 
 - **`audit.mjs`** (Node 18+, no dependencies, read-only):

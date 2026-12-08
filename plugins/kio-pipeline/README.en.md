@@ -6,6 +6,8 @@ A Claude Code plugin with an AI development workflow, from idea to pull request.
 
 Built for any developer who wants to build with AI without losing control of what gets built.
 
+![From idea to merge, with AI: your idea, interview, PRD, phased plan, build, PR and merge](assets/fluxo-en.png)
+
 ## The workflow
 
 | Step | Command | What happens |

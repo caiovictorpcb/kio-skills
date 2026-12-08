@@ -1,57 +1,57 @@
-> **Prefere ler em português? [Clique aqui](README.pt-BR.md).**
+> **Prefer English? [Read the English version](README.en.md).**
 
 # site-audit-br
 
-A Claude Code plugin that audits the website and digital presence of a **Brazilian local business** (a psychologist, a wedding planner, a clinic, any service sold on trust and referral): SEO, GEO (readiness for AI answers in ChatGPT, Gemini, Perplexity and Google's AI Mode), performance and the Google Business Profile. It writes a prioritized backlog in the project, applies the on-site fixes after you approve them, and measures before/after.
+Um plugin do Claude Code que audita o site e a presença digital de um **negócio local brasileiro** (psicóloga, cerimonialista, clínica, qualquer serviço vendido por confiança e indicação): SEO, GEO (prontidão para as respostas do ChatGPT, Gemini, Perplexity e do Modo IA do Google), desempenho e o Perfil da Empresa no Google. Ele escreve um backlog priorizado no projeto, aplica as correções no site depois que você aprova e mede o antes e depois.
 
-It is written for the developer or freelancer who builds the client's site. The instructions are in Portuguese, because the market is Brazilian.
+Feito para quem constrói o site do cliente: dev, freelancer ou pequeno estúdio.
 
-## What it checks
+## O que ele confere
 
-- **`audit.mjs`** (Node 18+, no dependencies, read-only):
-  - every page in the sitemap (up to 20 by default): title, description, canonical, content visible without JavaScript, hreflang, Open Graph, JSON-LD entities and `sameAs`;
-  - across pages: duplicate titles and descriptions, phone numbers that differ between pages, sitemap URLs that redirect or fail;
-  - robots.txt per crawler, separating AI *search* bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot…) from *training* bots, and CDN/firewall blocks on AI bots;
-  - snippet limits that hide a page from AI Overviews, icons, render-blocking CSS/JS, web fonts that shift the layout, image weight, analytics and LGPD signals;
-  - PageSpeed (mobile + desktop) and real-user Core Web Vitals (CrUX).
-  - `--json` saves the report; `audit.mjs diff before.json after.json` prints what was fixed, what is new and how the scores moved.
-- **`presence.mjs`** (optional, paid, with a cost cap and `--dry-run`):
-  - `--gbp`: reads the client's Google Business Profile (category, phone, website, hours, photos, review recency) and compares name, phone and city with the site's JSON-LD, Brazilian formats included (+55, area code, the 9th digit).
-  - without `--gbp`: real Brave search results for the name, the category, Instagram and the domain, plus who ranks on the Google map and with how many reviews.
-- **An off-site checklist** for Brazil: Search Console, Bing + IndexNow, Business Profile, reviews, niche directories (Casamentos.com.br, Doctoralia…), Instagram as a search surface, NAP consistency, LGPD and accessibility law.
-- **Sites on WordPress or Wix**: the fixes come as settings steps instead of code.
+- **`audit.mjs`** (Node 18+, sem dependências, só leitura):
+  - cada página do sitemap (até 20 por padrão): título, descrição, canonical, conteúdo visível sem JavaScript, hreflang, Open Graph, entidades do JSON-LD e `sameAs`;
+  - entre páginas: títulos e descrições repetidos, telefone diferente de uma página para outra, URLs do sitemap que redirecionam ou dão erro;
+  - robots.txt por robô, separando robôs de *busca* das IAs (OAI-SearchBot, Claude-SearchBot, PerplexityBot…) dos de *treino*, e bloqueios de CDN/firewall contra robôs de IA;
+  - limites de snippet que tiram a página dos AI Overviews, ícones, CSS/JS bloqueante, fontes que deslocam o layout, peso das imagens, analytics e sinais de LGPD;
+  - PageSpeed (celular e desktop) e Core Web Vitals de usuários reais (CrUX).
+  - `--json` guarda o relatório; `audit.mjs diff antes.json depois.json` mostra o que foi corrigido, o que é novo e como as notas mudaram.
+- **`presence.mjs`** (opcional, pago, com teto de custo e `--dry-run`):
+  - `--gbp`: lê o Perfil da Empresa no Google do cliente (categoria, telefone, site, horário, fotos, avaliações recentes) e compara nome, telefone e cidade com o JSON-LD do site, nos formatos brasileiros (+55, DDD, nono dígito).
+  - sem `--gbp`: resultados reais da Brave para o nome, a categoria, o Instagram e o domínio, e quem aparece no mapa do Google com quantas avaliações.
+- **Checklist fora do site** para o Brasil: Search Console, Bing + IndexNow, Perfil do Google, avaliações, diretórios do nicho (Casamentos.com.br, Doctoralia…), Instagram como busca, NAP igual em todo lugar, LGPD e LBI.
+- **Sites em WordPress ou Wix**: as correções vêm como passos nas configurações, não em código.
 
-## Install
+## Instalação
 
-In Claude Code:
+No Claude Code:
 
 ```
 /plugin marketplace add caiovictorpcb/kio-skills
 /plugin install site-audit-br@kio-skills
 ```
 
-Then ask "audita o site do cliente" in a project, or type `/site-audit-br:site-audit-br`.
+Depois, num projeto, peça "audita o site do cliente" ou digite `/site-audit-br:site-audit-br`.
 
-## Keys (optional)
+## Chaves (opcionais)
 
-| Key | For | Cost |
+| Chave | Para quê | Custo |
 |---|---|---|
-| `PAGESPEED_API_KEY` | PageSpeed + CrUX. Google Cloud → enable *PageSpeed Insights API* and *Chrome UX Report API* → Credentials → API key | free |
-| `GOOGLE_PLACES_API_KEY` | Business Profile check and map results | ≈ US$ 0.04 per profile check; Google's free monthly usage usually covers it |
-| `BRAVE_API_KEY` | search results in the presence check | monthly free credit, then ≈ US$ 0.005/query |
+| `PAGESPEED_API_KEY` | PageSpeed + CrUX. Google Cloud → ative *PageSpeed Insights API* e *Chrome UX Report API* → Credenciais → Chave de API | grátis |
+| `GOOGLE_PLACES_API_KEY` | conferência do Perfil do Google e resultados do mapa | ≈ US$ 0,04 por Perfil; o uso gratuito mensal do Google costuma cobrir |
+| `BRAVE_API_KEY` | resultados de busca na checagem de presença | crédito grátis mensal, depois ≈ US$ 0,005/busca |
 
-Without keys the skill still runs the site audit and turns the paid checks into manual steps. Every paid call shows an estimate first and stops at `COST_CAP_USD`.
+Sem chaves a skill ainda faz a auditoria do site e transforma as checagens pagas em passos manuais. Toda chamada paga mostra a estimativa antes e para no `COST_CAP_USD`.
 
-## Development
+## Desenvolvimento
 
 ```
 node --test skills/site-audit-br/scripts/lib/*.test.mjs
 ```
 
-No dependencies. The tests cover the parts that are easy to get wrong: robots.txt rules, sitemap reading, cross-page checks, before/after diffs and Brazilian phone/name/city matching.
+Sem dependências. Os testes cobrem o que é fácil errar: regras do robots.txt, leitura do sitemap, checagens entre páginas, diff antes/depois e comparação de telefone/nome/cidade no formato brasileiro.
 
-## Author
+## Autor
 
-Built by [Caio Victor](https://caiovictor.com.br/en).
+Feito por [Caio Victor](https://caiovictor.com.br).
 
-MIT license.
+Licença MIT.

@@ -1,28 +1,28 @@
-> **Prefere ler em português? [Clique aqui](README.pt-BR.md).**
+> **Prefer English? [Click here](README.en.md).**
 
 # kio-skills
 
-Claude Code plugins for developers and freelancers who build websites and products for Brazilian small businesses. Each skill is its own plugin, so you install only the ones you want. Skill instructions are in Portuguese, because the market is Brazilian.
+Plugins para o Claude Code para devs e freelancers que constroem sites e produtos para pequenos negócios brasileiros. Cada skill é um plugin separado: instale só o que quiser. As instruções das skills são em português.
 
 ## Plugins
 
-| Plugin | What it does |
+| Plugin | Para que serve |
 |---|---|
-| [site-audit-br](plugins/site-audit-br/) | Audits and fixes a local business site: SEO, GEO (AI search), performance and Google Business Profile. Writes a prioritized backlog and measures before/after. |
+| [site-audit-br](plugins/site-audit-br/) | Audita e corrige o site de um negócio local: SEO, GEO (busca por IA), desempenho e Perfil da Empresa no Google. Escreve um backlog priorizado e mede antes/depois. |
 
-## Install
+## Instalação
 
-In Claude Code:
+No Claude Code:
 
 ```
 /plugin marketplace add caiovictorpcb/kio-skills
 /plugin install site-audit-br@kio-skills
 ```
 
-Update later with `/plugin marketplace update kio-skills`.
+Para atualizar depois: `/plugin marketplace update kio-skills`.
 
-## Author
+## Autor
 
-Built by [Caio Victor](https://caiovictor.com.br/en).
+Feito por [Caio Victor](https://caiovictor.com.br).
 
-MIT license.
+Licença MIT.

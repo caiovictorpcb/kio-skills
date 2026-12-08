@@ -15,6 +15,17 @@ Esta skill é usada quando o usuário quer criar um PRD. Pule passos que não fo
 
 Um módulo profundo (ao contrário de um raso) é um que encapsula muita funcionalidade atrás de uma interface simples, testável e que raramente muda.
 
+Antes de mostrar ao usuário, revise o recorte com estas perguntas e corrija o que falhar:
+
+1. **Uma tarefa por módulo, e o nome diz qual.** Dois nomes que se confundem (ex.: `config.ts` que não lê o `config.json`) → renomeie.
+2. **Sem módulo de uso único.** Poucas linhas e um só consumidor → fica dentro do consumidor.
+3. **Um caminho por tarefa.** Duas formas de fazer a mesma coisa (um script que copia parte de um módulo) → junte num só.
+4. **Cada conceito ainda se paga no escopo novo.** Se o motivo de existir sumiu com a mudança de escopo, o conceito sai junto (arquivo, comando, regra).
+5. **Nada contradiz uma restrição.** Confira cada módulo contra as restrições combinadas (ex.: um teste que "protege dados pessoais" listando esses dados num repo público).
+6. **Navegável.** Um dev novo acha onde mudar X pelo nome do arquivo; estrutura plana antes de pastas.
+
+Mostre só o recorte final. Cite uma mudança apenas quando ela remove ou junta algo que o usuário pediu ou já conhece (um comando, um arquivo, um conceito do glossário), com o motivo em uma linha.
+
 Confirme com o usuário se esses módulos batem com o que ele espera, e para quais módulos ele quer testes.
 
 5. Antes de escrever o PRD, pergunte direto: **"Isto é go ou no-go?"** Torne a decisão explícita. Se for no-go, pare e não escreva o PRD: registre o raciocínio numa nota curta. Se for go, siga para o template. A seção de go/no-go é obrigatória em todo PRD e precisa refletir a decisão tomada aqui, não um texto de exemplo.

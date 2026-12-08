@@ -19,6 +19,7 @@ Para um projeto ativado por uma versão mais antiga desta skill. Rode só estes 
 2. **Estado.** Se o `pipeline-state.md` não tiver a chave `friction`, acrescente `"friction": []`. Não mexa nos outros campos.
 3. **Guardrail.** Se faltar `.githooks/pre-commit` ou `.github/workflows/checks.yml`, instale como no Passo 6.
 4. **Scanner.** Se `.githooks/weakened-checks.sh` não existir ou for diferente do template, copie como no Passo 6.
+5. **Fim de linha.** Se faltarem as regras de `templates/gitattributes` no `.gitattributes`, aplique como no Passo 6.
 
 Não mude mais nada. Rodar uma segunda vez não pode gerar diff: confira com `git status --short` e diga o resultado no relatório.
 
@@ -89,6 +90,8 @@ Se o projeto **não** tiver nenhum comando de typecheck, lint ou teste, pare e e
 
 **Hook de pre-commit.** Copie `<skill>/templates/pre-commit` para `.githooks/pre-commit`, troque `{{CHECK_CMD}}` e adicione ao git com `git add .githooks/pre-commit && git update-index --chmod=+x .githooks/pre-commit`, para o bit de execução ir no commit (o Windows não marca). Ative com `git config core.hooksPath .githooks`. Em projetos Node, acrescente também um script `prepare` ao `package.json`, para todo clone novo ativar o hook ao instalar: `"prepare": "git config core.hooksPath .githooks"` (se `prepare` já existir, encadeie com `&&`). Sem dependência nova (sem husky). Se `core.hooksPath` já apontar para outra pasta, pare e pergunte.
 
+**Fim de linha.** Os scripts em `.githooks/` rodam com `sh`, que quebra se o arquivo tiver fim de linha CRLF (o padrão do git no Windows). Se `.gitattributes` não existir, copie `<skill>/templates/gitattributes` para `.gitattributes`. Se existir, acrescente as linhas do template que faltarem. Adicione-o ao git junto com os hooks.
+
 **Scanner de checagens enfraquecidas.** Copie `<skill>/templates/weakened-checks.sh` para `.githooks/weakened-checks.sh` e adicione do mesmo jeito (`git update-index --chmod=+x`). Ele não é um hook do git: o `/pipe-open-pr` o roda para listar os skips, focos, escapes de tipo e supressões de lint que a branch acrescentou.
 
 **Job de CI.** Se `.github/workflows/checks.yml` já existir, não mexa. Senão, copie `<skill>/templates/checks.yml` para `.github/workflows/checks.yml` e preencha:
@@ -148,6 +151,7 @@ Depois de escrever todos os arquivos, confira:
 - `pipeline-state.md` existe na raiz do projeto
 - O arquivo de contexto (`CLAUDE.md` ou `AGENTS.md`) tem uma seção `## Pipeline` com o comando real do guardrail (sem `{{CHECK_CMD}}` sobrando)
 - `.githooks/pre-commit` existe e `git config core.hooksPath` mostra `.githooks`
+- `.gitattributes` tem as regras de `templates/gitattributes` (LF em `.githooks/*` e `*.sh`)
 - `.githooks/weakened-checks.sh` existe e `sh .githooks/weakened-checks.sh` sai com 0 ou 1 (não 2)
 - `.github/workflows/checks.yml` existe sem nenhum `{{DEFAULT_BRANCH}}`, `{{SETUP_STEPS}}`, `{{INSTALL_CMD}}` ou `{{CHECK_CMD}}` sobrando (as expressões `${{ ... }}` do próprio GitHub são esperadas)
 - *(só se o usuário quis)* `.github/workflows/claude-review.yml` existe

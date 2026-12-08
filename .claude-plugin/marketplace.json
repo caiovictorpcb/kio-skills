@@ -1,6 +1,6 @@
 {
   "name": "kio-skills",
-  "description": "Plugins do Claude Code para devs e freelancers que constroem para pequenos negócios brasileiros.",
+  "description": "Plugins do Claude Code para qualquer dev que quer construir com IA. Instruções em português.",
   "owner": {
     "name": "Caio Victor",
     "url": "https://caiovictor.com.br"
@@ -11,7 +11,26 @@
       "source": "./plugins/site-audit-br",
       "description": "Audita e corrige a presença digital do site de um negócio local brasileiro: SEO, GEO (busca por IA), desempenho e Perfil da Empresa no Google, com backlog priorizado e medição antes/depois.",
       "category": "productivity",
-      "tags": ["seo", "geo", "local-seo", "brasil", "pagespeed"]
+      "tags": [
+        "seo",
+        "geo",
+        "local-seo",
+        "brasil",
+        "pagespeed"
+      ]
+    },
+    {
+      "name": "kio-pipeline",
+      "source": "./plugins/kio-pipeline",
+      "description": "Fluxo de desenvolvimento com IA, do começo ao PR: entrevista sobre a ideia, PRD com go/no-go, plano em fatias verticais, build por fases com hooks de segurança e PR.",
+      "category": "development",
+      "tags": [
+        "workflow",
+        "prd",
+        "planning",
+        "guardrails",
+        "pt-br"
+      ]
     }
   ]
 }

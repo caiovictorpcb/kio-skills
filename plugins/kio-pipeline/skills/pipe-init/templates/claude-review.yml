@@ -1,0 +1,52 @@
+name: Revisão de código por IA
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    paths-ignore:
+      - '**/*.md'
+      - '**/package-lock.json'
+      - '**/pnpm-lock.yaml'
+      - '**/yarn.lock'
+
+concurrency:
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write   # claude-code-action exchanges a GitHub OIDC token for its app token
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          prompt: |
+            Revise o diff deste pull request procurando vulnerabilidades de segurança e bugs de qualidade de código. Escreva a revisão em português.
+
+            Você é um revisor independente de segurança e qualidade. O código foi escrito por outro desenvolvedor: não dê o benefício da dúvida nem suponha que boa intenção explica um problema.
+
+            Foque só em:
+            - Vulnerabilidades de segurança: contorno de autenticação, falta de validação de entrada, injeção (SQL, comando, path traversal), segredos ou credenciais expostos, padrões inseguros, controle de acesso quebrado
+            - Bugs de qualidade: erros de lógica, casos de borda não tratados nas fronteiras do sistema, caminhos de código inalcançáveis, tratamento de erro incorreto, condições de corrida ou estado compartilhado
+
+            NÃO comente sobre:
+            - Decisões de arquitetura ou padrões de design que funcionam
+            - Convenções de nome ou preferências de estilo
+            - Sugestões de refatoração que não corrigem um bug
+            - Otimizações de desempenho, a menos que o código atual esteja comprovadamente errado sob carga
+
+            Para cada achado, diga:
+            1. Qual é exatamente o problema
+            2. Por que é um bug ou vulnerabilidade (não só "poderia melhorar")
+            3. Uma correção mínima
+
+            Se não achar nada num arquivo, não diga nada sobre ele. Zero achados é um resultado válido.

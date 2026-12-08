@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/check-env-write.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/check-hardcoded-secrets.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/check-migrations.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/check-auth-code.py"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/check-migrations.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/check-production-api.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/check-destructive-ops.py"
+          }
+        ]
+      }
+    ]
+  }
+}

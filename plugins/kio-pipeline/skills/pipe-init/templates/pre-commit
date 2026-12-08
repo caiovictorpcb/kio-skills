@@ -1,0 +1,4 @@
+#!/bin/sh
+# Instalado pelo /pipe-init. Roda o guardrail do projeto antes de cada commit.
+set -e
+{{CHECK_CMD}}

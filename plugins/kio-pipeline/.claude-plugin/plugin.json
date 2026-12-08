@@ -1,0 +1,12 @@
+{
+  "name": "kio-pipeline",
+  "version": "1.0.0",
+  "description": "Fluxo de desenvolvimento com IA, do começo ao PR: entrevista sobre a ideia (grill), PRD com go/no-go, plano em fatias verticais, build por fases com critérios de pronto e hooks de segurança, e PR. Tudo em português.",
+  "author": {
+    "name": "Caio Victor",
+    "url": "https://caiovictor.com.br"
+  },
+  "homepage": "https://caiovictor.com.br",
+  "license": "MIT",
+  "keywords": ["workflow", "prd", "planning", "tdd", "guardrails", "hooks", "pt-br"]
+}

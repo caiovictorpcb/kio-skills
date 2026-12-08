@@ -54,7 +54,7 @@ Depois de escrever o plano, crie a branch da feature e atualize o `pipeline-stat
 3. Rode `gh issue view {N}` para confirmar que a issue existe. Se o comando falhar, pule com um aviso.
 4. Rode `git checkout -b feat/issue-{N}-{slug}`
 5. Rode `git -C . push -u origin feat/issue-{N}-{slug}`
-6. Grave `issue_number`, `branch_name`, `total_phases`, `go_nogo` e `track: "build"` no `pipeline-state.md`. Se ele ainda não existir, crie a partir do template com esses campos preenchidos.
+6. Grave `issue_number`, `branch_name`, `total_phases`, `go_nogo` e `track: "build"` no `pipeline-state.md`. Se ele ainda não existir, crie a partir do template `templates/pipeline-state.md` da skill `pipe-init` (na pasta vizinha a esta skill) com esses campos preenchidos.
 
 Se `git` ou `gh` não estiverem disponíveis, ou qualquer comando falhar, mostre um aviso claro e continue: não impeça o plano de ser escrito.
 

@@ -3,6 +3,7 @@
 import { attr, headOf, collector, UA } from "./util.mjs";
 import { twin } from "./guard.mjs";
 import { SEARCH_BOTS, TRAINING_BOTS, BOT_UAS, robotsGroups, blocksHome } from "./robots.mjs";
+import { headerFindings, exposedFiles } from "./security.mjs";
 
 export async function checkSite(home, net, opts = {}) {
   const final = new URL(home.url);
@@ -67,6 +68,10 @@ export async function checkSite(home, net, opts = {}) {
   }
   const llms = await net.size(new URL("/llms.txt", final));
   llms.status === 200 ? c.ok("llms", "llms.txt present") : c.info("llms", "no llms.txt (fine: Google says it is not needed; AI search bots rarely fetch it)");
+
+  c.section("Security");
+  if (home.headers) headerFindings(home.headers, final.protocol === "https:", c);
+  await exposedFiles(final.origin, net, c);
 
   c.section("Icons");
   const icons = (head.match(/<link\b[^>]*rel=["'][^"']*icon[^"']*["'][^>]*>/gi) || []).map(t => attr(t, "href") || "");

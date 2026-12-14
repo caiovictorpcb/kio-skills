@@ -18,7 +18,7 @@ import { pagesFromSitemap } from "./lib/sitemap.mjs";
 import { crossPageFindings } from "./lib/cross.mjs";
 import { diffReports, renderDiff } from "./lib/diff.mjs";
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 const USAGE = "usage: node audit.mjs <url> [--psi] [--json <file>] [--max-pages N] [--old <old-url>] [--lang <id>]";
 const args = process.argv.slice(2);
 const opt = k => (args.includes(`--${k}`) ? args[args.indexOf(`--${k}`) + 1] : undefined);

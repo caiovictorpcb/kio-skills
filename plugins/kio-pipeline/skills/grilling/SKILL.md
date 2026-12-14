@@ -23,6 +23,6 @@ Formate uma rodada assim:
 
 Cada rodada respondida muda a árvore: decisões resolvidas empurram a fronteira para fora e liberam perguntas que dependiam delas. Recalcule a fronteira e faça a próxima rodada. Uma pergunta cuja resposta depende de outra ainda aberta nesta rodada pertence a uma rodada _posterior_, não a esta.
 
-Descobrir _fatos_ é trabalho seu, nunca do usuário. Quando uma pergunta da fronteira precisar de um fato do ambiente (arquivos, ferramentas etc.), mande um subagente descobrir; não pergunte ao usuário nada que você mesmo consegue verificar. Não fique parado esperando: uma exploração em andamento é um pré-requisito não resolvido, então só as perguntas que dependem dela esperam o subagente; faça o resto da fronteira agora. As _decisões_ são do usuário: leve cada uma até ele e espere.
+Descobrir _fatos_ é trabalho seu, nunca do usuário. Quando uma pergunta da fronteira precisar de um fato do ambiente (arquivos, ferramentas etc.), descubra você mesmo (um subagente só se a exploração for grande e independente); não pergunte ao usuário nada que você mesmo consegue verificar. Não fique parado esperando: uma exploração em andamento é um pré-requisito não resolvido, então só as perguntas que dependem dela esperam; faça o resto da fronteira agora. As _decisões_ são do usuário: leve cada uma até ele e espere.
 
 A sessão termina quando a fronteira está vazia: todos os ramos da árvore visitados, nada assumido em silêncio. Não aja sobre o resultado até o usuário confirmar que vocês chegaram a um entendimento comum.

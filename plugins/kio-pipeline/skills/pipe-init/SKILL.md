@@ -20,6 +20,7 @@ Para um projeto ativado por uma versão mais antiga desta skill. Rode só estes 
 3. **Guardrail.** Se faltar `.githooks/pre-commit` ou `.github/workflows/checks.yml`, instale como no Passo 6.
 4. **Scanner.** Se `.githooks/weakened-checks.sh` não existir ou for diferente do template, copie como no Passo 6.
 5. **Fim de linha.** Se faltarem as regras de `templates/gitattributes` no `.gitattributes`, aplique como no Passo 6.
+6. **Caminho dos hooks.** Se algum comando em `.claude/settings.json` chama `.claude/hooks/` sem `$CLAUDE_PROJECT_DIR`, troque pelo formato do `templates/settings.json` (`python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/<arquivo>.py"`). Com caminho relativo, todos os hooks falham depois de um `cd` para uma subpasta e bloqueiam todo comando.
 
 Não mude mais nada. Rodar uma segunda vez não pode gerar diff: confira com `git status --short` e diga o resultado no relatório.
 
@@ -53,6 +54,8 @@ Arquivos:
 Se `.claude/settings.json` já existir, junte a chave `hooks` a ele (sem sobrescrever as outras chaves). Se não existir, copie de:
 
 `<skill>/templates/settings.json`
+
+Os comandos chamam os hooks por `$CLAUDE_PROJECT_DIR`, não por caminho relativo: assim eles continuam funcionando quando o shell está numa subpasta.
 
 **Importante:** os comandos dos hooks usam `python3`. Confira se `python3` existe no ambiente do projeto. Se só existir `python`, troque `python3` por `python` nos comandos.
 

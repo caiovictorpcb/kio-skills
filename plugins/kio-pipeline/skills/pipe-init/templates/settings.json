@@ -6,19 +6,19 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 .claude/hooks/check-env-write.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-env-write.py\""
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/check-hardcoded-secrets.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-hardcoded-secrets.py\""
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/check-migrations.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-migrations.py\""
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/check-auth-code.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-auth-code.py\""
           }
         ]
       },
@@ -27,15 +27,15 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 .claude/hooks/check-migrations.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-migrations.py\""
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/check-production-api.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-production-api.py\""
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/check-destructive-ops.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check-destructive-ops.py\""
           }
         ]
       }

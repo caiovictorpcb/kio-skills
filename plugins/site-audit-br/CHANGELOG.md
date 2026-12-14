@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 — 2026-12-14
+
+- Seção **Security** no `audit.mjs`: HSTS, `X-Content-Type-Options`, proteção contra iframe (X-Frame-Options ou CSP `frame-ancestors`), CSP, `Referrer-Policy`, versão do servidor anunciada, e `/.env` e `/.git/config` servidos em público.
+- `jsonld.uploadDate`: avisa `uploadDate` só com a data (o Search Console marca como inválido).
+
 ## 1.0.0 — 2026-12-01
 
 First public release.

@@ -80,6 +80,9 @@ export async function checkPage(page, net) {
     if (types.includes("FAQPage")) c.info("jsonld.faq", "FAQPage: Google stopped showing FAQ rich results on 7 May 2026; harmless, and other engines may read it. Keep it only if it repeats the visible Q&A word for word");
     const vids = (html.match(/<video\b/gi) || []).length + (html.match(/<iframe\b[^>]*(youtube|vimeo)/gi) || []).length;
     if (vids && !types.includes("VideoObject")) c.warn("jsonld.video", `${vids} video(s) on the page, no VideoObject`);
+    // Search Console flags a date-only uploadDate ("2026-11-01") as invalid and missing a timezone
+    const bareDates = [...blocks.join("\n").matchAll(/"uploadDate"\s*:\s*"(\d{4}-\d{2}-\d{2})"/g)].length;
+    if (bareDates) c.warn("jsonld.uploadDate", `${bareDates} uploadDate value(s) without time and timezone: Search Console reports them as invalid. Use "2026-11-01T12:00:00-03:00"`);
   }
 
   c.section("Render-blocking and fonts");

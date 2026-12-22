@@ -47,3 +47,18 @@ const exposed = async bodies => { const c = collector("site", "https://x.com"); 
 test("real .env is flagged", async () => assert.equal((await exposed({ "/.env": "DATABASE_URL=postgres://x\n" })).level, "bad"));
 test("SPA fallback HTML is not a leak", async () => assert.equal((await exposed({ "/.env": "<!doctype html><html>app</html>", "/.git/config": "<html></html>" })).level, "ok"));
 test("exposed .git/config is flagged", async () => assert.equal((await exposed({ "/.git/config": "[core]\n\trepositoryformatversion = 0" })).level, "bad"));
+
+test("frame-ancestors that allows anyone warns, even with X-Frame-Options", () => {
+  for (const v of ["*", "https:", "'self' *"]) assert.equal(run({ "content-security-policy": `frame-ancestors ${v}`, "x-frame-options": "DENY" })["sec.frames"], "warn", v);
+  assert.equal(run({ "content-security-policy": "default-src 'self'; frame-ancestors https://a.com" })["sec.frames"], "ok");
+  assert.equal(run({ "x-frame-options": "ALLOWALL; not deny" })["sec.frames"], "warn");
+});
+test("export and lowercase keys in .env are flagged", async () => {
+  assert.equal((await exposed({ "/.env": "export API_KEY=x" })).level, "bad");
+  assert.equal((await exposed({ "/.env": "# " + "x".repeat(5000) + "\ndb_password=x" })).level, "bad");
+});
+test("a failed request is reported as unchecked, never as ok", async () => {
+  const c = collector("site", "https://x.com");
+  await exposedFiles("https://x.com", { get: async () => { throw new Error("timeout"); } }, c);
+  assert.deepEqual(c.list.map(f => [f.id, f.level]), [["sec.exposed.unchecked", "warn"]]);
+});

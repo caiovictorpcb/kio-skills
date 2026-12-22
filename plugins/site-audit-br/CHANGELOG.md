@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 — 2026-12-22
+
+- `/.env` e `/.git/config`: se a requisição falhar, o relatório avisa que não conseguiu checar, em vez de dizer que está tudo certo. Também reconhece `.env` com `export` ou chaves em minúsculas.
+- Proteção contra iframe: `frame-ancestors *` ou `https:` agora gera aviso.
+
 ## 1.1.0 — 2026-12-14
 
 - Seção **Security** no `audit.mjs`: HSTS, `X-Content-Type-Options`, proteção contra iframe (X-Frame-Options ou CSP `frame-ancestors`), CSP, `Referrer-Policy`, versão do servidor anunciada, e `/.env` e `/.git/config` servidos em público.

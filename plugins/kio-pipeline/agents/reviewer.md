@@ -1,4 +1,5 @@
 ---
+name: reviewer
 description: Revisão do PR no pipeline de desenvolvimento com IA. Uma passada opcional, só de leitura, com Opus, sobre o diff inteiro de uma feature, no /pipe-open-pr, depois que o guardrail passou. Tenta quebrar a implementação nos pontos de julgamento (intenção dos critérios, casos de borda, linguagem do domínio, motivos das checagens enfraquecidas) e devolve achados com um veredito READY/FIX-FIRST. Sem escrita, sem rede.
 model: opus
 tools:

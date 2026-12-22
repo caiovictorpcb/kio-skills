@@ -21,6 +21,8 @@ Para um projeto ativado por uma versão mais antiga desta skill. Rode só estes 
 4. **Scanner.** Se `.githooks/weakened-checks.sh` não existir ou for diferente do template, copie como no Passo 6.
 5. **Fim de linha.** Se faltarem as regras de `templates/gitattributes` no `.gitattributes`, aplique como no Passo 6.
 6. **Caminho dos hooks.** Se algum comando em `.claude/settings.json` chama `.claude/hooks/` sem `$CLAUDE_PROJECT_DIR`, troque pelo formato do `templates/settings.json` (`python3 "$CLAUDE_PROJECT_DIR/.claude/hooks/<arquivo>.py"`). Com caminho relativo, todos os hooks falham depois de um `cd` para uma subpasta e bloqueiam todo comando.
+7. **Scripts dos hooks.** Copie os 6 arquivos de `<skill>/hooks/` por cima dos de `.claude/hooks/`. Antes, compare: se um deles tiver edições à mão (linhas que nenhuma versão da skill tinha), mostre-as e pergunte se devem ser mantidas.
+8. **PowerShell.** Se o `matcher` dos comandos em `.claude/settings.json` for só `Bash`, troque por `Bash|PowerShell`. Sem isso, no Windows, o mesmo comando perigoso passa pela ferramenta PowerShell.
 
 Não mude mais nada. Rodar uma segunda vez não pode gerar diff: confira com `git status --short` e diga o resultado no relatório.
 

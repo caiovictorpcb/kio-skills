@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — 2026-12-22
+
+- Os hooks cobrem também a ferramenta PowerShell. Antes, no Windows, um comando perigoso bloqueado no Bash passava por ela.
+- O hook de operações destrutivas lê o comando palavra por palavra: pega opções em qualquer ordem, abreviadas ou entre aspas, além de `git clean -f`, `git push --force` e `git restore .`. Libera `--force-with-lease` e restaurar um arquivo só.
+- `/pipe-init --upgrade` atualiza os scripts dos hooks e o alcance no PowerShell em projetos já ativados.
+- Os hooks são chamados por `$CLAUDE_PROJECT_DIR`: antes, falhavam depois de um `cd` para uma subpasta e bloqueavam todo comando.
+- `/write-a-prd` pede só as histórias de usuário que mudam uma decisão, em vez de uma lista longa.
+- Agente `reviewer` com `name` no cabeçalho, para carregar também quando copiado para fora do plugin.
+
 ## 1.0.0 — 2026-12-08
 
 Primeira versão pública.

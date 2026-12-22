@@ -18,13 +18,13 @@ def _is_safe(host):
 
 inp = json.load(sys.stdin)
 tool = inp.get("tool_name", "")
-if tool == "Bash":
+if tool in ("Bash", "PowerShell"):
     cmd = inp.get("tool_input", {}).get("command", "")
-    # Only intercept explicit HTTP client invocations (curl, wget).
+    # Only intercept explicit HTTP client invocations (curl, wget and the PowerShell ones).
     # npm/git/pip/npx manage their own networking and are not blocked.
-    if re.search(r'\b(curl|wget)\b', cmd):
+    if re.search(r'\b(curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b', cmd, re.I):
         # Check ALL URLs in the command — block if any one is unsafe.
-        for raw_url in re.findall(r'https?://\S+', cmd):
+        for raw_url in re.findall(r'https?://\S+', cmd, re.I):
             try:
                 # urlsplit discards userinfo and lowercases the hostname,
                 # preventing sandbox@evil.com-style bypass.

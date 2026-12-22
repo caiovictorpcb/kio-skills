@@ -42,7 +42,7 @@ export function headerFindings(headers, https, c) {
 
 // A static host answering 200 with its SPA fallback is not a leak: the body must look like the real file.
 const EXPOSED = [
-  ["/.env", b => /^\s*(export\s+)?[A-Z_][A-Z0-9_]*\s*=/im.test(b) && !/<(!doctype|html|head|body)/i.test(b)],
+  ["/.env", b => /^[ \t]*(?:export[ \t]+)?[A-Z_][A-Z0-9_]*[ \t]*=/im.test(b) && !/<(!doctype|html|head|body)/i.test(b)],
   ["/.git/config", b => /\[core\]/.test(b)],
 ];
 
@@ -51,7 +51,7 @@ export async function exposedFiles(origin, net, c) {
   for (const [path, looksReal] of EXPOSED) {
     try {
       const r = await net.get(new URL(path, origin));
-      if (r.status === 200 && looksReal(r.body)) open.push(path);
+      if (r.status === 200 && looksReal(r.body.slice(0, 200000))) open.push(path);
     } catch { failed.push(path); }
   }
   if (failed.length) c.warn("sec.exposed.unchecked", `could not check ${failed.join(", ")} (request failed): open it in a browser, it must not show the file`);

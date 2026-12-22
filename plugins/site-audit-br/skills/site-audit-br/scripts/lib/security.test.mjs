@@ -62,3 +62,8 @@ test("a failed request is reported as unchecked, never as ok", async () => {
   await exposedFiles("https://x.com", { get: async () => { throw new Error("timeout"); } }, c);
   assert.deepEqual(c.list.map(f => [f.id, f.level]), [["sec.exposed.unchecked", "warn"]]);
 });
+test("a hostile body full of blank lines is checked fast", async () => {
+  const t = Date.now();
+  await exposed({ "/.env": "\n".repeat(2_000_000) });
+  assert.ok(Date.now() - t < 1000);
+});

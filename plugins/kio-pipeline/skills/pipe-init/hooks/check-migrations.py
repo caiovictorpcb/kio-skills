@@ -5,7 +5,7 @@ tool = inp.get("tool_name", "")
 path = inp.get("tool_input", {}).get("file_path", "")
 content = ""
 
-if tool == "Bash":
+if tool in ("Bash", "PowerShell"):
     content = inp.get("tool_input", {}).get("command", "")
 elif tool in ["Write", "Edit"]:
     content = (

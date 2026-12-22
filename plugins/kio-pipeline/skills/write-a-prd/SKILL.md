@@ -44,7 +44,7 @@ A solução, do ponto de vista do usuário.
 
 ## Histórias de usuário
 
-Uma lista LONGA e numerada de histórias de usuário, cada uma neste formato:
+Uma lista numerada só com as histórias que mudam uma decisão (de escopo, de módulo, de dados ou de teste), cada uma neste formato:
 
 1. Como <ator>, quero <funcionalidade>, para <benefício>
 
@@ -54,7 +54,7 @@ Uma lista LONGA e numerada de histórias de usuário, cada uma neste formato:
 
 </exemplo-de-historia>
 
-Esta lista deve ser extensa e cobrir todos os aspectos da feature.
+Teste de cada história: se ela sumisse, algo no plano mudaria? Se não, corte. Casos de borda que mudam uma decisão entram.
 
 ## Decisões de implementação
 

@@ -32,7 +32,11 @@ Instalados por projeto pelo `/pipe-init`, rodam antes de cada ferramenta e bloqu
 3. migrations e mudanças de schema (pergunta antes);
 4. mudanças em código de autenticação (pergunta antes);
 5. chamadas a APIs externas de produção (fora de localhost e sandbox);
-6. operações destrutivas (`rm -rf`, `DROP`, `git reset --hard`).
+6. operações destrutivas (`rm -rf`, `Remove-Item -Recurse -Force`, `DROP`, `git reset --hard`, `git push --force`).
+
+Valem para comandos no Bash e no PowerShell. Protegem contra engano, não contra alguém tentando burlar de propósito.
+
+Já ativou uma versão antiga? Rode `/kio-pipeline:pipe-init --upgrade` em cada projeto para atualizar os hooks.
 
 Precisam de Python 3.
 

@@ -8,7 +8,7 @@ _SQL = re.compile(r'\bDROP\s+(TABLE|DATABASE|SCHEMA)\b|\bTRUNCATE\b', re.I)
 _SEPARATORS = '|;&\n'
 _CLOSES = {')': '(', '}': '{', '`': '`'}
 _QUOTED = re.compile(r""""[^"]*"|'[^']*'""")
-_WORD = re.compile(r'''[|;&()`{}\n]|(?:"[^"]*"|'[^']*'|[^\s|;&()`{}"'])+''')
+_WORD = re.compile(r'''[|;&()`{}\n]|(?:"[^"]*"|'[^']*'|[^\s|;&()`{}<>"'])+''')
 _DELETE = {'rm', 'remove-item', 'ri', 'rd', 'rmdir', 'del', 'erase'}
 _CMD_DELETE = {'rd', 'rmdir', 'del', 'erase'}
 _GIT_OPTIONS_WITH_VALUE = {'-C', '-c', '--git-dir', '--work-tree', '--namespace', '--super-prefix', '--config-env', '--attr-source'}
@@ -73,23 +73,35 @@ def is_destructive(cmd):
         return True
     cmd = re.sub(r'[\\`]\r?\n', ' ', cmd)  # line continuations
     segment, segments, outer = [], [], []
-    for raw in _WORD.findall(cmd):
+    end, after_group = -1, False
+    for match in _WORD.finditer(cmd):
+        raw, glued = match.group(), match.start() == end and bool(segment)
+        end, closed, after_group = match.end(), after_group, False
         if raw in _SEPARATORS:
             segments.append(segment)
             segment = []
         elif raw in _CLOSES and outer and outer[-1][0] == _CLOSES[raw]:
             segments.append(segment)
-            segment = outer.pop()[1]  # back to the command around the (...)
+            _, segment, joined = outer.pop()  # back to the command around the (...)
+            if joined:
+                segment[-1] += '()'
+            else:
+                segment.append('()')  # keeps its place: git -C (...) reset --hard
+            after_group = True
         elif raw in '({`':
-            outer.append((raw, segment))
+            outer.append((raw, segment, glued))
             segment = []
         elif raw not in _CLOSES:
             for quoted in _QUOTED.findall(raw):  # bash -c "..."
                 if re.search(r'\s', quoted[1:-1]) and is_destructive(quoted[1:-1]):
                     return True
-            segment.append(_QUOTED.sub(lambda m: m.group()[1:-1], raw))
+            word = _QUOTED.sub(lambda m: m.group()[1:-1], raw)
+            if closed and glued:
+                segment[-1] += word
+            else:
+                segment.append(word)
     segments.append(segment)
-    segments += [words for _, words in outer]
+    segments += [words for _, words, _ in outer]
     for words in segments:
         for i, word in enumerate(words):
             command = re.split(r'[/\\]', word)[-1].lower()
